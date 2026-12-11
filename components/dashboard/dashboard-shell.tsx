@@ -231,7 +231,7 @@ export function DashboardShell({
   const welcomeName = currentUser?.fullName?.split(" ")[0] || "Sarah";
 
   return (
-    <div className="flex min-h-screen bg-muted/20">
+    <div className="flex min-h-screen bg-transparent">
       <div className="hidden w-64 shrink-0 lg:block">
         <div className="sticky top-0 h-screen">
           <AppSidebar
@@ -426,3 +426,4 @@ export function DashboardShell({
     </div>
   );
 }
+

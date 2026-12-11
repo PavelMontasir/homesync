@@ -24,15 +24,24 @@ export function KpiCards({
   locale,
 }: KpiCardsProps) {
   const completedTasksCount = totalTasksCount - pendingTasksCount;
+  const completionPct =
+    totalTasksCount > 0
+      ? Math.round((completedTasksCount / totalTasksCount) * 100)
+      : 0;
 
   return (
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      <Card>
+      <Card
+        className="glass-interactive animate-fade-up"
+        style={{ animationDelay: "0ms" }}
+      >
         <CardHeader className="flex flex-row items-center justify-between pb-2">
           <CardTitle className="text-sm font-medium text-muted-foreground">
             Monthly Expenses
           </CardTitle>
-          <Wallet className="h-4 w-4 text-muted-foreground" />
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-foreground/6 text-foreground transition-transform duration-300 group-hover/card:scale-110">
+            <Wallet className="h-4 w-4" />
+          </div>
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold tracking-tight">
@@ -44,29 +53,50 @@ export function KpiCards({
         </CardContent>
       </Card>
 
-      <Card>
+      <Card
+        className="glass-interactive animate-fade-up"
+        style={{ animationDelay: "60ms" }}
+      >
         <CardHeader className="flex flex-row items-center justify-between pb-2">
           <CardTitle className="text-sm font-medium text-muted-foreground">
             Pending Tasks
           </CardTitle>
-          <CheckCircle2 className="h-4 w-4 text-muted-foreground" />
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-foreground/6 text-foreground transition-transform duration-300 group-hover/card:scale-110">
+            <CheckCircle2 className="h-4 w-4" />
+          </div>
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold tracking-tight">
-            {pendingTasksCount}
+          <div className="flex items-baseline justify-between">
+            <div className="text-2xl font-bold tracking-tight">
+              {pendingTasksCount}
+            </div>
+            <span className="text-xs font-medium text-muted-foreground">
+              {completionPct}% done
+            </span>
           </div>
-          <p className="mt-1 text-xs text-muted-foreground">
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-foreground/10">
+            <div
+              className="h-full rounded-full bg-primary transition-all duration-500 ease-out"
+              style={{ width: `${completionPct}%` }}
+            />
+          </div>
+          <p className="mt-1.5 text-xs text-muted-foreground">
             {completedTasksCount} of {totalTasksCount} completed
           </p>
         </CardContent>
       </Card>
 
-      <Card>
+      <Card
+        className="glass-interactive animate-fade-up"
+        style={{ animationDelay: "120ms" }}
+      >
         <CardHeader className="flex flex-row items-center justify-between pb-2">
           <CardTitle className="text-sm font-medium text-muted-foreground">
             Pending Bills
           </CardTitle>
-          <CreditCard className="h-4 w-4 text-muted-foreground" />
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-foreground/6 text-foreground transition-transform duration-300 group-hover/card:scale-110">
+            <CreditCard className="h-4 w-4" />
+          </div>
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold tracking-tight">
@@ -79,12 +109,17 @@ export function KpiCards({
         </CardContent>
       </Card>
 
-      <Card>
+      <Card
+        className="glass-interactive animate-fade-up"
+        style={{ animationDelay: "180ms" }}
+      >
         <CardHeader className="flex flex-row items-center justify-between pb-2">
           <CardTitle className="text-sm font-medium text-muted-foreground">
             Family Members
           </CardTitle>
-          <Users className="h-4 w-4 text-muted-foreground" />
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-foreground/6 text-foreground transition-transform duration-300 group-hover/card:scale-110">
+            <Users className="h-4 w-4" />
+          </div>
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold tracking-tight">{membersCount}</div>
