@@ -261,7 +261,7 @@ export function DashboardShell({
         <main className="flex-1 space-y-6 p-4 sm:p-6 lg:p-8">
           {activeSection === "overview" ? (
             <>
-              <div className="glass-surface animate-fade-up flex items-center justify-between gap-6 rounded-2xl px-6 py-5">
+              <div className="glass-surface animate-fade-up relative overflow-hidden flex items-center justify-between gap-6 rounded-2xl px-6 py-5 bg-gradient-to-r from-amber-900/[0.06] via-card to-emerald-900/[0.05] dark:from-amber-400/[0.08] dark:via-card dark:to-emerald-400/[0.06]">
                   <div className="flex flex-col gap-1">
                     <span className="text-[11px] font-medium uppercase tracking-widest text-muted-foreground">
                       Household Overview
@@ -433,5 +433,6 @@ export function DashboardShell({
     </div>
   );
 }
+
 
 
