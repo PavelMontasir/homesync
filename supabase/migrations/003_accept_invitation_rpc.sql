@@ -36,4 +36,5 @@ begin
 end;
 $$;
 
+revoke all on function public.accept_household_invitation(uuid) from public, anon;
 grant execute on function public.accept_household_invitation(uuid) to authenticated;

@@ -31,6 +31,17 @@ export async function createTask(formData: FormData): Promise<TaskActionResult> 
     return { error: "Please sign in to create tasks." };
   }
 
+  const { data: membership } = await supabase
+    .from("household_members")
+    .select("role")
+    .eq("household_id", householdId)
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (!membership) {
+    return { error: "You do not have access to this household." };
+  }
+
   const { error } = await supabase.from("tasks").insert({
     household_id: householdId,
     title,
@@ -102,3 +113,4 @@ export async function deleteTask(taskId: string): Promise<TaskActionResult> {
   revalidatePath("/");
   return {};
 }
+
