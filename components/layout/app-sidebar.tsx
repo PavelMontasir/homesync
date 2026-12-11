@@ -90,12 +90,13 @@ export function AppSidebar({
       {/* Demo Environment Footer */}
       <div className="border-t border-border p-4">
         <div className="rounded-lg bg-muted/60 p-3">
-          <p className="text-xs font-medium text-foreground">Demo Workspace</p>
+          <p className="text-xs font-medium text-foreground">Live Workspace</p>
           <p className="mt-0.5 text-[11px] text-muted-foreground">
-            Sample data active. Supabase connects in Phase 4.
+            Synced with Supabase
           </p>
         </div>
       </div>
     </aside>
   );
 }
+
