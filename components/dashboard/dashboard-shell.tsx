@@ -1,4 +1,5 @@
 ﻿"use client";
+import { EditorialHomeIllustration } from "./editorial-illustrations";
 
 import { useMemo, useOptimistic, useState, useTransition } from "react";
 import { createBill, deleteBill, toggleBillStatus } from "@/app/bills/actions";
@@ -260,14 +261,20 @@ export function DashboardShell({
         <main className="flex-1 space-y-6 p-4 sm:p-6 lg:p-8">
           {activeSection === "overview" ? (
             <>
-              <div className="flex flex-col gap-1">
-                <h1 className="text-2xl font-bold tracking-tight">
-                  Welcome back, {welcomeName}
-                </h1>
-                <p className="text-sm text-muted-foreground">
-                  Here is what is happening across {household.name} today.
-                </p>
-              </div>
+              <div className="glass-surface animate-fade-up flex items-center justify-between gap-6 rounded-2xl px-6 py-5">
+                  <div className="flex flex-col gap-1">
+                    <span className="text-[11px] font-medium uppercase tracking-widest text-muted-foreground">
+                      Household Overview
+                    </span>
+                    <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                      Welcome back, {welcomeName}
+                    </h1>
+                    <p className="text-sm text-muted-foreground">
+                      Here is what is happening across {household.name} today.
+                    </p>
+                  </div>
+                  <EditorialHomeIllustration className="hidden h-24 w-36 shrink-0 text-foreground/80 sm:block" />
+                </div>
 
               <KpiCards
                 monthlyTotalCents={monthlyTotalCents}
@@ -426,4 +433,5 @@ export function DashboardShell({
     </div>
   );
 }
+
 
