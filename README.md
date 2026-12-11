@@ -1,20 +1,29 @@
 ﻿# HomeSync
 
-Multi-tenant household management SaaS built with Next.js 16 (App Router), Supabase (Auth, PostgreSQL, RLS), Tailwind CSS, and TypeScript.
+**HomeSync** is a full-stack, multi-tenant household management SaaS built with **Next.js (App Router), TypeScript, Tailwind CSS, and Supabase (PostgreSQL, Auth, Row Level Security)**.
 
-## Features
-- Authentication & Onboarding: Email/password auth with automatic profile creation and multi-currency household setup.
-- Tasks CRUD: Create, prioritize, check off (with useOptimistic), and delete shared chores.
-- Shared Expenses: Exact integer-cent equal splitting across household members and live net balance tracking.
-- Bills Management: Track recurring utilities, due dates, payment status, and automatic overdue detection.
-- Family & Invitations: Role-based access (owner, admin, member) and secure token-based invite links (/invite/[token]).
-- Live Analytics & Settings: 7-day spending chart, real-time alert feed, profile/household settings, and light/dark mode.
+Designed with a warm editorial **Glass UI**, responsive Light/Dark mode, and custom minimalist line-art illustrations, HomeSync helps families and roommates coordinate shared tasks, split expenses with cent-level accuracy, track recurring bills, and manage household members from one workspace.
 
-## Local Setup
-1. Install dependencies: npm install
-2. Create .env.local with NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.
-3. Run the SQL migrations in Supabase SQL Editor in order:
-   - supabase/migrations/001_initial_schema.sql
-   - supabase/migrations/002_grant_permissions.sql
-   - supabase/migrations/003_accept_invitation_rpc.sql
-4. Start the dev server: npm run dev
+## Who It Is For
+- Families and roommates managing shared chores, groceries, utilities, and monthly budgets.
+- Indie founders and agencies looking for a clean, production-ready multi-tenant Next.js + Supabase SaaS starter.
+
+## Key Features
+- **Multi-Tenant Households & RLS:** Complete workspace isolation using Supabase Auth and PostgreSQL Row Level Security, including onboarding and invite-token flows (`/invite/[token]`).
+- **Shared Task Management:** Create, filter, and complete household tasks with real-time progress tracking.
+- **Cent-Accurate Expense Splitting:** Integer-cent accounting with category breakdowns and weekly spending analytics.
+- **Bills & Utilities Tracker:** Track upcoming unpaid bills, due dates, and totals with live sidebar badge counts.
+- **Editorial Glass UI & Theme Toggle:** Frosted translucent surfaces, hover-reactive color washes, and instant Light/Dark mode switching.
+- **Installable PWA:** Responsive mobile drawer navigation and web app manifest (`app/manifest.ts`).
+
+## Tech Stack
+- **Framework:** Next.js (App Router), React, TypeScript
+- **Styling:** Tailwind CSS v4, Lucide Icons, custom Glass UI design tokens
+- **Database & Auth:** Supabase (PostgreSQL + Auth + RLS)
+- **Deployment:** Vercel / Docker / Node.js VPS
+
+## Quick Start
+See [`HowToSetup.md`](./HowToSetup.md) for complete step-by-step installation instructions (VPS, Docker, Supabase database setup, first admin login, and branding customization).
+
+## License
+See [`LICENSE-NOTE.md`](./LICENSE-NOTE.md).
