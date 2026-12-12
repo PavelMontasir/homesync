@@ -1,11 +1,15 @@
-﻿services:
+﻿# Prerequisites:
+# 1. Apply supabase/migrations/001..003 in order (or combined database/schema.sql, not both) in Supabase SQL Editor.
+# 2. Run: cp .env.example .env and add public Supabase URL + Anon Key (never service_role).
+# 3. Build and start: docker compose up -d --build
+services:
   homesync:
     build:
       context: .
       dockerfile: Dockerfile
       args:
-        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:?set in .env}
-        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY:?set in .env}
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:?Run cp .env.example .env and set NEXT_PUBLIC_SUPABASE_URL}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY:?Run cp .env.example .env and set NEXT_PUBLIC_SUPABASE_ANON_KEY}
         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
     ports:
       - "3000:3000"
