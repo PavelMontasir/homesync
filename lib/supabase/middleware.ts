@@ -1,8 +1,9 @@
 ﻿import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-// Invoked by root proxy.ts on all non-static routes.
-// Per-action auth, role checks, and PostgreSQL RLS enforce authorization independently.
+// Invoked by root proxy.ts with matcher:
+// "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"
+// Covers all page and Server Action routes; per-action auth, role checks, and PostgreSQL RLS enforce authorization independently.
 const PUBLIC_PATHS = ["/", "/login", "/signup", "/auth/callback", "/manifest.webmanifest"];
 const PUBLIC_PREFIXES = ["/invite/"];
 
@@ -11,9 +12,11 @@ function isPublicPath(pathname: string): boolean {
   return PUBLIC_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 }
 
-function getSafeNextPath(pathname: string): string {
-  if (!pathname.startsWith("/") || pathname.startsWith("//")) return "/";
-  return pathname;
+export function getSafeNextPath(rawPath: string | null): string {
+  if (!rawPath || !rawPath.startsWith("/") || rawPath.startsWith("//") || rawPath.includes("\\")) {
+    return "/";
+  }
+  return rawPath;
 }
 
 export async function updateSession(request: NextRequest) {
@@ -45,7 +48,8 @@ export async function updateSession(request: NextRequest) {
   if (!user && !isPublicPath(request.nextUrl.pathname)) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";
-    loginUrl.searchParams.set("next", getSafeNextPath(request.nextUrl.pathname));
+    const requestedTarget = `${request.nextUrl.pathname}${request.nextUrl.search}`;
+    loginUrl.searchParams.set("next", getSafeNextPath(requestedTarget));
     return NextResponse.redirect(loginUrl);
   }
 
